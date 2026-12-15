@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixRight</title>
+  <meta name="description" content="Describe a home repair problem. FixRight asks separate contractor websites, each with its own agent, for a price range and free times, and you choose.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">FixRight</a>
+      <nav aria-label="Main">
+        <a href="#ask">Ask</a>
+        <a href="#quotes">Quotes</a>
+        <a href="contractors.html">Contractors</a>
+        <a href="conformance.html">Conformance demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Describe the repair. Separate contractor websites answer for themselves.</h1>
+        <p>FixRight asks each contractor's own agent for a price range and free times, with your approval for every site. You compare and choose. Your name, phone and address are never sent to an agent.</p>
+        <p class="safety"><strong>Emergency?</strong> If you smell gas, see sparks or smoke, or have flooding near electrical power, leave the area and call your local emergency number first.</p>
+      </div>
+    </section>
+
+    <section class="block" id="ask" aria-labelledby="ask-h">
+      <div class="wrap">
+        <h2 id="ask-h">Ask FixRight</h2>
+        <p class="lead">Try a sample, or type your own problem. Include your ZIP code.</p>
+        <div class="chips" id="chips" role="group" aria-label="Sample problems">
+          <button type="button" class="chip" data-text="My AC is blowing warm air, can someone come Saturday morning? I am in ZIP 75202.">AC blowing warm air</button>
+          <button type="button" class="chip" data-text="My kitchen sink is blocked and will not drain. ZIP 75204, any day this week.">Blocked sink</button>
+          <button type="button" class="chip" data-text="Two outlets in my kitchen are dead and a switch is loose. I am in ZIP 75206.">Dead outlets</button>
+        </div>
+        <p id="assistant-status" role="status" class="hint">Connecting FixRight...</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+        <p class="hint">Your messages go to the AI router you choose in settings. By default that is FixRight's free router, with a daily limit. You can use your own Groq or Google Gemini key instead. The key stays in this browser and is sent only to that provider. Use Delete setup to remove it.</p>
+      </div>
+    </section>
+
+    <section class="block alt" id="trace" aria-labelledby="trace-h">
+      <div class="wrap">
+        <div class="row">
+          <h2 id="trace-h">What is happening</h2>
+          <button type="button" class="secondary small" id="trace-clear">Clear</button>
+        </div>
+        <p class="lead">Every step, which site it went to, and exactly what was sent. Private details show as withheld.</p>
+        <ol class="trace" id="trace-list" aria-live="polite">
+          <li class="empty">Nothing yet. Ask FixRight a question to see each step here.</li>
+        </ol>
+        <div id="errors" class="errors" role="alert" aria-live="assertive"></div>
+      </div>
+    </section>
+
+    <section class="block" id="quotes" aria-labelledby="quotes-h">
+      <div class="wrap">
+        <h2 id="quotes-h">Quotes to compare</h2>
+        <p class="lead">Each card is the contractor's own answer, read from its published agent. Prices and times are the contractor's data.</p>
+        <div id="quote-list" class="cards" aria-live="polite">
+          <p class="empty">No quotes yet. Ask about a problem above.</p>
+        </div>
+        <div id="booking-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="block alt" aria-labelledby="limits-h">
+      <div class="wrap">
+        <h2 id="limits-h">Limits for every request</h2>
+        <dl class="facts">
+          <div><dt>Contractor sites per message</dt><dd>4, and 1 call per site</dd></div>
+          <div><dt>Agent calls per message</dt><dd>24</dd></div>
+          <div><dt>Time per message</dt><dd>90 seconds</dd></div>
+          <div><dt>Nesting depth</dt><dd>5 networks</dd></div>
+          <div><dt>Free router</dt><dd>30 calls a minute and 400 a day for each visitor</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>FixRight is a demo of the open agentic web. All contractor businesses are fictional. See <a href="https://github.com/ibrahim123-sia/FixRight">the source</a> (MIT licence).</p>
+    </div>
+  </footer>
+</body>
+</html>

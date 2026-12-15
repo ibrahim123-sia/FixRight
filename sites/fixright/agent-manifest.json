@@ -1,0 +1,68 @@
+{
+  "brand": "FixRight",
+  "networks": [
+    {
+      "name": "fixright_concierge",
+      "front_man": "fixright_concierge",
+      "hocon": "./fixright_concierge.network.json",
+      "description": "Describe a home repair problem. FixRight finds the right trade, asks separate contractor sites for a price range and free times, and helps you compare and book.",
+      "tags": ["agentified-website", "home-repair", "caller"],
+      "sample_queries": [
+        "My AC is blowing warm air, can someone come Saturday morning? I am in 75202.",
+        "My kitchen sink is blocked and will not drain. ZIP 75204, any day this week.",
+        "Two outlets in my kitchen are dead and a switch is loose. I am in 75206.",
+        "I smell gas in my kitchen.",
+        "Can you paint my living room?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://fixright-rho.vercel.app/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [
+    "https://fixright-plumber.vercel.app",
+    "https://fixright-hvac.vercel.app",
+    "https://fixright-electrician.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the contractor sites in allowed_peers, and sites the visitor adds in this browser, after the visitor agrees to each origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fixright_concierge",
+    "front_man": "fixright_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fixright_concierge",
+        "front_man": "fixright_concierge",
+        "aliases": ["fixright_concierge"],
+        "url": "fixright_concierge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

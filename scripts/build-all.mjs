@@ -7,7 +7,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const WEB = path.resolve(process.env.AGENTIC_WEB_DIR || path.join(ROOT, "..", "agentic-web"));
 const BUILD = path.join(WEB, "skills", "agentify-website", "scripts", "build_network.mjs");
-const SITES = {plumber: "copper_pipe_plumbing", hvac: "coolbreeze_hvac", electrician: "brightspark_electric"};
+const SITES = {plumber: "copper_pipe_plumbing", hvac: "coolbreeze_hvac", electrician: "brightspark_electric", fixright: "fixright_concierge"};
 let failed = false;
 for (const [site, network] of Object.entries(SITES)) {
   if (process.argv.includes("--regen") && site !== "plumber") {

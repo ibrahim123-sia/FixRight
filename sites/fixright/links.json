@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "fixright_concierge": {
+      "plumber": "https://fixright-plumber.vercel.app/copper_pipe_plumbing",
+      "hvac": "https://fixright-hvac.vercel.app/coolbreeze_hvac",
+      "electrician": "https://fixright-electrician.vercel.app/brightspark_electric"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "fixright-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "FixRight: the homeowner site that asks separate contractor agent sites for quotes.",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dev": "node ../../scripts/dev-server.mjs . --port 8080"
+  }
+}

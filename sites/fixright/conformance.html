@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conformance demo - FixRight</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/conformance.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">FixRight</a>
+      <nav aria-label="Main"><a href="./">Back to FixRight</a><a href="contractors.html">Contractors</a></nav>
+    </div>
+  </header>
+  <main class="wrap" style="padding-top:28px;padding-bottom:48px">
+    <h1>Conformance demo</h1>
+    <p class="lead">Each button runs a real check from the Worldwide Agentic Web MVP spec (section 6) in this browser, using the same runtime that runs FixRight. No AI call is needed. Expected errors show as visible messages.</p>
+    <p id="boot" class="status" role="status">Starting the runtime...</p>
+    <div id="checks" class="checks"></div>
+    <h2>Requests to other sites</h2>
+    <p class="lead">Every request this page made to another origin. None may carry an Authorization header, your AI key, or a private value.</p>
+    <div id="audit"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contractors - FixRight</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/contractors.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">FixRight</a>
+      <nav aria-label="Main"><a href="./">Back to FixRight</a><a href="conformance.html">Conformance demo</a></nav>
+    </div>
+  </header>
+  <main class="wrap" style="padding-top:28px;padding-bottom:48px">
+    <h1>Contractors</h1>
+    <p class="lead">These contractor websites are linked from FixRight's published <a href="links.json">links.json</a>. FixRight contacts a site only when your question needs it, and only after you approve that site. This page does not contact any of them.</p>
+    <div id="errors" class="errors" role="alert" aria-live="assertive"></div>
+
+    <h2>Linked by FixRight</h2>
+    <div id="linked" class="cards"></div>
+
+    <h2 style="margin-top:32px">Your added contractors</h2>
+    <p class="lead">Add another contractor website that publishes an agent network. It is saved only in this browser. It does not change links.json.</p>
+    <div id="added" class="cards"></div>
+
+    <form id="add-form" class="card" style="margin-top:16px;max-width:640px" novalidate>
+      <h3 style="margin-top:0">Add a contractor</h3>
+      <div class="field">
+        <label for="url">Network address</label>
+        <input id="url" name="url" type="url" inputmode="url" placeholder="https://example.com/network_name" required>
+        <p class="hint" id="url-hint">The last part of the address is the network name. Only https addresses work.</p>
+        <p class="field-error" id="url-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="trade">Trade</label>
+        <select id="trade" name="trade">
+          <option value="plumbing">Plumbing</option>
+          <option value="hvac">Heating and air</option>
+          <option value="electrical">Electrical</option>
+        </select>
+      </div>
+      <div class="actions"><button type="submit">Check and add</button></div>
+      <p id="add-status" class="status" role="status" hidden></p>
+    </form>
+  </main>
+</body>
+</html>

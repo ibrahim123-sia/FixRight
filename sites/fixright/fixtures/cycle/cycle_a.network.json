@@ -1,0 +1,11 @@
+{
+  "metadata": {"description": "Part of a composition cycle used by the conformance demo."},
+  "tools": [
+    {
+      "name": "a_front",
+      "function": {"description": "Hands off to network B.", "parameters": {"type": "object", "properties": {"request": {"type": "string", "description": "The request."}}, "required": ["request"]}},
+      "instructions": "Hand every request to the network B tool.",
+      "tools": ["/fixtures/cycle/cycle_b"]
+    }
+  ]
+}

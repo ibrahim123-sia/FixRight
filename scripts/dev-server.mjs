@@ -26,12 +26,16 @@ class DevServer {
    * :return: The folder and options.
    */
   static options(argv) {
-    const opts = {dir: null, port: 8081, host: "127.0.0.1", openAs: null};
+    const opts = {dir: null, port: 8081, host: "127.0.0.1", openAs: null, replace: []};
     for (let i = 0; i < argv.length; i += 1) {
       if (argv[i] === "--port") {
         opts.port = Number(argv[++i]);
       } else if (argv[i] === "--host") {
         opts.host = argv[++i];
+      } else if (argv[i] === "--replace") {
+        // --replace https://prod.example=http://127.0.0.1:8081 changes that text in served JSON
+        const [from, to] = argv[++i].split("=>");
+        opts.replace.push([from, to]);
       } else if (argv[i] === "--open-as") {
         opts.openAs = argv[++i];
       } else {
@@ -64,6 +68,21 @@ class DevServer {
   }
 
   /**
+   * Read the simple path rewrites from vercel.json.
+   *
+   * :param dir: The site folder.
+   * :return: A promise of [{from, to}].
+   */
+  static async rewrites(dir) {
+    try {
+      const config = JSON.parse(await readFile(path.join(dir, "vercel.json"), "utf8"));
+      return (config.rewrites || []).map((r) => ({from: r.source, to: r.destination}));
+    } catch {
+      return [];
+    }
+  }
+
+  /**
    * Handle one request.
    *
    * :param ctx: The folder, the header rules and the API module cache.
@@ -73,6 +92,13 @@ class DevServer {
   static async handle(ctx, req, res) {
     const url = new URL(req.url, "http://local");
     let pathname = decodeURIComponent(url.pathname);
+    for (const rewrite of ctx.rewrites) {
+      if (rewrite.from === pathname) {
+        const target = new URL(rewrite.to, "http://local");
+        pathname = target.pathname;
+        req.url = rewrite.to;
+      }
+    }
     for (const rule of ctx.rules) {
       if (rule.regex.test(pathname)) {
         for (const header of rule.headers) {
@@ -98,6 +124,13 @@ class DevServer {
       }
       res.setHeader("content-type", TYPES[path.extname(file)] || "application/octet-stream");
       res.setHeader("cache-control", "no-store");
+      if (file.endsWith(".json") && ctx.replace.length) {
+        let text = await readFile(file, "utf8");
+        for (const [from, to] of ctx.replace) {
+          text = text.split(from).join(to);
+        }
+        return res.end(text);
+      }
       return res.end(await readFile(file));
     } catch {
       res.statusCode = 404;
@@ -131,7 +164,7 @@ class DevServer {
 }
 
 const opts = DevServer.options(process.argv.slice(2));
-const ctx = {dir: opts.dir, rules: await DevServer.rules(opts.dir)};
+const ctx = {dir: opts.dir, rules: await DevServer.rules(opts.dir), replace: opts.replace, rewrites: await DevServer.rewrites(opts.dir)};
 createServer((req, res) => {
   DevServer.handle(ctx, req, res).catch((error) => {
     console.error(error);

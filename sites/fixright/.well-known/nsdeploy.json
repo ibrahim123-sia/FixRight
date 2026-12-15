@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fixright_concierge",
+      "front_man": "fixright_concierge",
+      "aliases": [
+        "fixright_concierge"
+      ],
+      "url": "fixright_concierge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

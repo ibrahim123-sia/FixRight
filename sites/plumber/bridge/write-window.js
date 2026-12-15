@@ -16,6 +16,7 @@ export class WriteWindow {
    * release.
    */
   static CALLERS = [
+    "https://fixright-rho.vercel.app",
     "http://127.0.0.1:8080",
     "http://localhost:8080",
     "http://127.0.0.1:8090",

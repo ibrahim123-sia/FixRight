@@ -1,0 +1,11 @@
+{
+  "metadata": {"description": "Broken on purpose: the front agent does not exist and a tool is missing."},
+  "tools": [
+    {
+      "name": "helper",
+      "function": {"description": "Calls a tool that is not defined."},
+      "instructions": "Do nothing.",
+      "tools": ["missing_tool"]
+    }
+  ]
+}

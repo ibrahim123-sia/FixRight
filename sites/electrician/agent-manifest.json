@@ -20,7 +20,8 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.groq.com/openai/v1",
+    "base_url": "https://fixright-rho.vercel.app/api/llm/v1",
+    "publisher_funded": true,
     "mock": false,
     "byok_router": "https://api.groq.com/openai/v1"
   },

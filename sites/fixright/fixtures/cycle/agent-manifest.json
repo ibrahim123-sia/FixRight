@@ -1,0 +1,9 @@
+{
+  "brand": "Cycle fixture",
+  "networks": [
+    {"name": "cycle_a", "front_man": "a_front", "hocon": "./cycle_a.network.json", "description": "Calls cycle_b."},
+    {"name": "cycle_b", "front_man": "b_front", "hocon": "./cycle_b.network.json", "description": "Calls cycle_a."}
+  ],
+  "allowed_peers": [],
+  "peer_policy": {"mode": "open", "deny_origins": []}
+}
