@@ -5,6 +5,7 @@
   "email": "hello@copperpipe.example",
   "timezone": "America/Chicago",
   "currency": "USD",
+  "coverText": "leaks, drains, toilets, taps, water heaters and pipe checks",
   "serviceZips": ["75201", "75202", "75203", "75204", "75205", "75206"],
   "serviceAreaText": "ZIP codes 75201 to 75206",
   "hours": "Monday to Saturday, 8:00 am to 5:00 pm. Closed Sunday.",

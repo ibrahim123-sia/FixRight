@@ -1,0 +1,97 @@
+{
+  "services": [
+    {
+      "id": "outlet-switch",
+      "name": "Outlet and switch repair",
+      "description": "Fix or replace a dead outlet, loose switch, or faulty dimmer.",
+      "keywords": [
+        "outlet",
+        "socket",
+        "switch",
+        "dimmer",
+        "plug point",
+        "dead outlet",
+        "no power in"
+      ],
+      "priceMin": 85,
+      "priceMax": 220
+    },
+    {
+      "id": "lighting",
+      "name": "Lighting repair and install",
+      "description": "Repair flickering lights or fit new fixtures and downlights.",
+      "keywords": [
+        "light",
+        "lights",
+        "lamp",
+        "flicker",
+        "flickering",
+        "downlight",
+        "fixture",
+        "bulb"
+      ],
+      "priceMin": 95,
+      "priceMax": 310
+    },
+    {
+      "id": "breaker-panel",
+      "name": "Breaker and panel work",
+      "description": "Fix a tripping breaker, fuse, or replace a worn panel part.",
+      "keywords": [
+        "breaker",
+        "panel",
+        "fuse",
+        "fuse box",
+        "tripping",
+        "trips",
+        "consumer unit"
+      ],
+      "priceMin": 150,
+      "priceMax": 640
+    },
+    {
+      "id": "ceiling-fan",
+      "name": "Ceiling fan install",
+      "description": "Fit or replace a ceiling fan and its wiring.",
+      "keywords": [
+        "ceiling fan",
+        "fan install",
+        "fan wobble",
+        "fan wiring"
+      ],
+      "priceMin": 110,
+      "priceMax": 290
+    },
+    {
+      "id": "ev-charger",
+      "name": "EV charger install",
+      "description": "Install a home charger on a safe dedicated circuit.",
+      "keywords": [
+        "ev charger",
+        "car charger",
+        "electric car",
+        "charging point",
+        "charger install"
+      ],
+      "priceMin": 350,
+      "priceMax": 1100
+    },
+    {
+      "id": "fault-finding",
+      "name": "Power fault finding",
+      "description": "Trace a power cut in part of the home or a repeated fault.",
+      "keywords": [
+        "no power",
+        "power cut",
+        "power outage",
+        "power is out",
+        "lost power",
+        "fault",
+        "half the house",
+        "buzzing"
+      ],
+      "priceMin": 130,
+      "priceMax": 420
+    }
+  ]
+}

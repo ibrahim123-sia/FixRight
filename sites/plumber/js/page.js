@@ -3,7 +3,7 @@
 import { PlumberDesk } from "./desk.js";
 
 /**
- * Drives the plumber's home page.
+ * Drives the business's home page.
  */
 export class PlumberPage {
   static data = null;

@@ -1,4 +1,4 @@
-// Unit tests for the plumber's business rules and booking API. Run with:
+// Unit tests for the business's business rules and booking API. Run with:
 //   node --test "tests/*.test.mjs"
 import { test } from "node:test";
 import assert from "node:assert/strict";

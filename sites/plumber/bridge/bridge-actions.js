@@ -6,7 +6,7 @@ import { PlumberDesk } from "../js/desk.js";
 import { WriteWindow } from "./write-window.js";
 
 /**
- * Shares the plumber's public reads and its booking write with calling sites.
+ * Shares the business's public reads and its booking write with calling sites.
  */
 class BridgeActions {
   /**
@@ -47,7 +47,7 @@ class BridgeActions {
   static servicesAction() {
     return {
       name: "get_services",
-      description: "List the plumbing services with their price ranges, the service area, opening hours and phone number. Changes nothing.",
+      description: "List the services with their price ranges, the service area, opening hours and phone number. Changes nothing.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,

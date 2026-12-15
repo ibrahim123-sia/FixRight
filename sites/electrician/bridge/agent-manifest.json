@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "brightspark_electric"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

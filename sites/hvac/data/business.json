@@ -1,0 +1,21 @@
+{
+  "name": "CoolBreeze Heating & Air",
+  "trade": "heating and air conditioning",
+  "coverText": "air conditioning, furnaces and heat pumps, thermostats, airflow and tune-ups",
+  "phone": "(555) 010-3360",
+  "email": "hello@coolbreeze.example",
+  "timezone": "America/Chicago",
+  "currency": "USD",
+  "serviceZips": [
+    "75201",
+    "75202",
+    "75203",
+    "75204",
+    "75219",
+    "75220"
+  ],
+  "serviceAreaText": "ZIP codes 75201 to 75204, 75219 and 75220",
+  "hours": "Monday to Saturday, 7:30 am to 5:30 pm. Closed Sunday.",
+  "arrivalNote": "A time slot is a two-hour arrival window, not an exact arrival time.",
+  "emergencyNote": "For a gas smell, sparking, smoke, or flooding near electrical power, leave the area and call your local emergency number or gas utility first. Online booking is for non-emergency visits."
+}

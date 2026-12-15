@@ -19,6 +19,7 @@ export class PlumberDesk {
     /water\b.*\b(near|around|in)\b.*\b(outlet|socket|electric|fuse|panel)/i,
     /electric(al)?\s+shock|shocked/i,
     /carbon\s+monoxide/i,
+    /burning\s+smell|smell\w*\s+(of\s+)?burn|smoke\b/i,
   ];
 
   /**
@@ -215,7 +216,7 @@ export class PlumberDesk {
     }
     service = service || PlumberDesk.matchService(data, problem);
     if (!service) {
-      result.reason = "This does not look like a plumbing job we cover: leaks, drains, toilets, taps, water heaters and pipe checks.";
+      result.reason = `This does not look like a ${data.business.trade} job we cover: ${data.business.coverText}.`;
       return result;
     }
     result.can_help = true;

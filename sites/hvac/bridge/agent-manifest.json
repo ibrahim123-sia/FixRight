@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "coolbreeze_hvac"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

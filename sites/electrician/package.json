@@ -1,0 +1,13 @@
+{
+  "name": "fixright-electrician",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "BrightSpark Electric: a fictional contractor site that publishes its own agent network.",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dev": "node ../../scripts/dev-server.mjs . --port 8083"
+  }
+}

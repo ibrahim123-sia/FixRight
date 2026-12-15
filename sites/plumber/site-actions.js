@@ -4,7 +4,7 @@
 import { PlumberDesk } from "./js/desk.js";
 
 /**
- * Describes the plumber's operations as actions the agents can call.
+ * Describes the business's operations as actions the agents can call.
  */
 class SiteActions {
   static data = null;
@@ -39,7 +39,7 @@ class SiteActions {
   static servicesAction() {
     return {
       name: "get_services",
-      description: "List the plumbing services with their price ranges, the service area, opening hours and phone number. Changes nothing. Call it to answer what the business offers.",
+      description: "List the services with their price ranges, the service area, opening hours and phone number. Changes nothing. Call it to answer what the business offers.",
       effect: "read",
       inputSchema: {type: "object", properties: {}, additionalProperties: false},
       execute: async () => PlumberDesk.listServices(await SiteActions.loadOnce()),

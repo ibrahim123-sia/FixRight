@@ -1,0 +1,100 @@
+{
+  "services": [
+    {
+      "id": "ac-repair",
+      "name": "Air conditioner repair",
+      "description": "Diagnose and fix an AC that is not cooling or is blowing warm air.",
+      "keywords": [
+        "air conditioner",
+        "air conditioning",
+        " ac ",
+        "ac is",
+        "ac not",
+        "blowing warm",
+        "warm air",
+        "not cooling",
+        "compressor",
+        "no cold air",
+        "a/c"
+      ],
+      "priceMin": 140,
+      "priceMax": 480
+    },
+    {
+      "id": "furnace-repair",
+      "name": "Furnace and heater repair",
+      "description": "Fix a furnace or heater that gives no heat or turns off.",
+      "keywords": [
+        "furnace",
+        "no heat",
+        "heater",
+        "heating",
+        "pilot light",
+        "not heating",
+        "radiator"
+      ],
+      "priceMin": 130,
+      "priceMax": 450
+    },
+    {
+      "id": "heat-pump",
+      "name": "Heat pump service",
+      "description": "Repair or service a heat pump for heating and cooling.",
+      "keywords": [
+        "heat pump",
+        "defrost",
+        "reversing valve"
+      ],
+      "priceMin": 160,
+      "priceMax": 520
+    },
+    {
+      "id": "tune-up",
+      "name": "Seasonal tune-up",
+      "description": "A check and clean of your system before summer or winter.",
+      "keywords": [
+        "tune-up",
+        "tune up",
+        "maintenance",
+        "annual service",
+        "filter",
+        "seasonal",
+        "check my system"
+      ],
+      "priceMin": 89,
+      "priceMax": 159
+    },
+    {
+      "id": "thermostat",
+      "name": "Thermostat repair or install",
+      "description": "Fix or replace a thermostat, including smart models.",
+      "keywords": [
+        "thermostat",
+        "temperature setting",
+        "won't switch",
+        "wont switch",
+        "smart thermostat"
+      ],
+      "priceMin": 95,
+      "priceMax": 260
+    },
+    {
+      "id": "airflow-ducts",
+      "name": "Airflow and duct check",
+      "description": "Find weak airflow, noisy vents or blocked ducts.",
+      "keywords": [
+        "airflow",
+        "weak air",
+        "vent",
+        "duct",
+        "noisy",
+        "rattling",
+        "uneven",
+        "hot room",
+        "cold room"
+      ],
+      "priceMin": 120,
+      "priceMax": 340
+    }
+  ]
+}

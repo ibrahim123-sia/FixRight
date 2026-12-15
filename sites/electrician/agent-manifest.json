@@ -1,0 +1,81 @@
+{
+  "brand": "BrightSpark Electric Assistant",
+  "networks": [
+    {
+      "name": "brightspark_electric",
+      "front_man": "electric_desk",
+      "hocon": "./brightspark_electric.network.json",
+      "description": "Ask BrightSpark Electric whether we handle an electrical problem, what it costs, which arrival windows are free, and book a visit.",
+      "tags": [
+        "agentified-website",
+        "electrical"
+      ],
+      "sample_queries": [
+        "Two outlets in my kitchen are dead. What would it cost in ZIP 75204?",
+        "What time slots are free on Saturday morning for a lighting repair?",
+        "Do you install EV chargers, and what are your opening hours?",
+        "Book the earliest free slot for a ceiling fan install in 75206.",
+        "Can you unblock my kitchen drain?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "brightspark_electric",
+    "front_man": "electric_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4338ca"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "brightspark_electric",
+        "front_man": "electric_desk",
+        "aliases": [
+          "brightspark_electric",
+          "electric_desk"
+        ],
+        "url": "brightspark_electric"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_services",
+      "get_price_range",
+      "get_free_slots",
+      "create_booking",
+      "request_booking"
+    ]
+  }
+}

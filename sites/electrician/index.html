@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrightSpark Electric</title>
+  <meta name="description" content="BrightSpark Electric: outlets and switches, lighting, breaker panels, ceiling fans, EV chargers and fault finding. A fictional business that publishes its own agent for the open agentic web.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">BrightSpark Electric</a>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#area">Area and hours</a>
+        <a href="#about">About</a>
+        <a href="#book">Book a visit</a>
+        <a href="#assistant">Ask our assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Electrical repairs, with a clear price range first.</h1>
+        <p>Outlets, lighting, breaker panels, ceiling fans and EV chargers. See the price range, pick a free arrival window, and book online or ask our assistant.</p>
+        <div class="cta">
+          <a class="button" href="#book">Book a visit</a>
+          <a class="button secondary" href="#assistant">Ask our assistant</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <p class="notice"><strong>Emergency?</strong> If you smell gas, see sparks, or have flooding near electrical power, leave the area and call your local emergency number or gas utility first. Online booking is for non-emergency visits.</p>
+      </div>
+    </section>
+
+    <section class="block alt" id="services" aria-labelledby="services-h">
+      <div class="wrap">
+        <h2 id="services-h">Services and price ranges</h2>
+        <p class="lead">Each range covers the visit and a typical repair. The final price is confirmed on site before any work starts.</p>
+        <div class="cards" id="service-cards" aria-live="polite">
+          <p>Loading services...</p>
+        </div>
+        <noscript><p>Please turn on JavaScript to see the price list, or phone us on (555) 010-4770.</p></noscript>
+      </div>
+    </section>
+
+    <section class="block" id="area" aria-labelledby="area-h">
+      <div class="wrap">
+        <h2 id="area-h">Service area and hours</h2>
+        <dl class="facts" id="business-facts">
+          <div><dt>Service area</dt><dd id="fact-area">ZIP codes 75202 to 75210</dd></div>
+          <div><dt>Opening hours</dt><dd id="fact-hours">Monday to Saturday, 8:00 am to 5:00 pm. Closed Sunday.</dd></div>
+          <div><dt>Arrival windows</dt><dd>A time slot is a two-hour arrival window, not an exact arrival time.</dd></div>
+          <div><dt>Phone</dt><dd id="fact-phone">(555) 010-4770</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block alt" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <h2 id="about-h">About us</h2>
+        <p class="lead">BrightSpark Electric is a small team of electricians for homes. We publish our price list and our free times openly, so you can compare before you call.</p>
+        <p class="hint">This is a fictional business made for the FixRight demo of the open agentic web. Prices, times and bookings are demo data.</p>
+      </div>
+    </section>
+
+    <section class="block" id="book" aria-labelledby="book-h">
+      <div class="wrap">
+        <h2 id="book-h">Book a visit</h2>
+        <p class="lead">Choose the service and your ZIP code, see the free arrival windows, then enter your details.</p>
+        <form class="booking" id="booking-form" novalidate>
+          <div class="field">
+            <label for="b-service">Service</label>
+            <select id="b-service" name="serviceId" required></select>
+            <p class="field-error" id="b-service-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-problem">What is the problem?</label>
+            <textarea id="b-problem" name="problem" maxlength="500" required></textarea>
+            <p class="field-error" id="b-problem-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-zip">ZIP code of the job</label>
+            <input id="b-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required>
+            <p class="field-error" id="b-zip-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-day">Preferred day</label>
+            <select id="b-day" name="preferredDay">
+              <option value="">Next openings</option>
+              <option value="tomorrow">Tomorrow</option>
+              <option value="weekday">Weekdays</option>
+              <option value="weekend">Weekend</option>
+            </select>
+          </div>
+          <div class="actions"><button type="button" id="b-find" class="secondary">Show free times</button></div>
+          <fieldset id="b-slots-box" hidden>
+            <legend>Free arrival windows</legend>
+            <div class="slot-list" id="b-slots"></div>
+            <p class="field-error" id="b-slotId-error" hidden></p>
+          </fieldset>
+          <fieldset id="b-contact" hidden>
+            <legend>Your details</legend>
+            <div class="field">
+              <label for="b-name">Full name</label>
+              <input id="b-name" name="name" autocomplete="name" maxlength="80" required>
+              <p class="field-error" id="b-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone number</label>
+              <input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+              <p class="field-error" id="b-phone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="b-address">Street address of the job</label>
+              <input id="b-address" name="address" autocomplete="street-address" maxlength="120" required>
+              <p class="field-error" id="b-address-error" hidden></p>
+            </div>
+            <p class="hint">Your details are stored by BrightSpark Electric only to run this visit. The bookings list shows them masked.</p>
+            <div class="actions"><button type="submit" id="b-submit">Book this visit</button></div>
+          </fieldset>
+          <p class="status" id="b-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="block alt">
+      <div class="wrap">
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask BrightSpark Electric</h2>
+          <p>Ask the assistant whether we handle your problem, what it costs, and which arrival windows are free. It can also book a visit for you.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Other agent sites can also run this assistant: see <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+          <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>BrightSpark Electric. A fictional business for demonstration. No real services are offered.</p>
+      <p><a href="bookings.html">Bookings received</a> (demo PIN required)</p>
+    </div>
+  </footer>
+</body>
+</html>
