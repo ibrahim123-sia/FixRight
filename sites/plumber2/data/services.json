@@ -1,0 +1,96 @@
+{
+  "services": [
+    {
+      "id": "drain-unblock",
+      "name": "Drain unblocking",
+      "description": "Clear a blocked sink, shower, bath or floor drain with a drain machine.",
+      "keywords": [
+        "clog",
+        "clogged",
+        "blocked",
+        "blockage",
+        "drain",
+        "slow drain",
+        "backing up",
+        "backed up"
+      ],
+      "priceMin": 99,
+      "priceMax": 240
+    },
+    {
+      "id": "leak-fix",
+      "name": "Leak detection and fix",
+      "description": "Find and repair a leaking pipe, joint or valve.",
+      "keywords": [
+        "leak",
+        "leaking",
+        "drip",
+        "dripping",
+        "burst pipe",
+        "pipe burst",
+        "wet wall",
+        "damp"
+      ],
+      "priceMin": 135,
+      "priceMax": 410
+    },
+    {
+      "id": "toilet-fix",
+      "name": "Toilet repair",
+      "description": "Fix a running, blocked or weak-flushing toilet.",
+      "keywords": [
+        "toilet",
+        "flush",
+        "flushing",
+        "running toilet"
+      ],
+      "priceMin": 89,
+      "priceMax": 230
+    },
+    {
+      "id": "tap-repair",
+      "name": "Tap and shower repair",
+      "description": "Repair or replace taps, mixers and shower heads.",
+      "keywords": [
+        "tap",
+        "faucet",
+        "mixer",
+        "shower head",
+        "showerhead",
+        "low pressure",
+        "water pressure"
+      ],
+      "priceMin": 80,
+      "priceMax": 210
+    },
+    {
+      "id": "heater-service",
+      "name": "Water heater service",
+      "description": "Repair or flush a water heater, or restore hot water.",
+      "keywords": [
+        "water heater",
+        "hot water",
+        "no hot water",
+        "boiler",
+        "tank heater"
+      ],
+      "priceMin": 140,
+      "priceMax": 560
+    },
+    {
+      "id": "pipe-check",
+      "name": "Pipe and pressure check",
+      "description": "A check of visible pipes, valves and water pressure.",
+      "keywords": [
+        "inspection",
+        "inspect",
+        "check pipes",
+        "plumbing check",
+        "frozen pipe",
+        "frozen"
+      ],
+      "priceMin": 79,
+      "priceMax": 150
+    }
+  ]
+}

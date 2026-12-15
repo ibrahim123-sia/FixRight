@@ -1,0 +1,82 @@
+{
+  "brand": "Northwind Climate Control Assistant",
+  "networks": [
+    {
+      "name": "northwind_climate",
+      "front_man": "northwind_desk",
+      "hocon": "./northwind_climate.network.json",
+      "description": "Ask Northwind Climate Control whether we handle a heating or cooling problem, what it costs, which arrival windows are free, and book a visit.",
+      "tags": [
+        "agentified-website",
+        "heating"
+      ],
+      "sample_queries": [
+        "My AC is blowing warm air. What would it cost in ZIP 75202?",
+        "What time slots are free on Saturday morning for a thermostat check?",
+        "Do you service heat pumps, and what are your opening hours?",
+        "Book the earliest free slot for a system check in 75204.",
+        "Can you fix my leaking kitchen tap?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://fixright-rho.vercel.app/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northwind_climate",
+    "front_man": "northwind_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7c3aed"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northwind_climate",
+        "front_man": "northwind_desk",
+        "aliases": [
+          "northwind_climate",
+          "northwind_desk"
+        ],
+        "url": "northwind_climate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_services",
+      "get_price_range",
+      "get_free_slots",
+      "create_booking",
+      "request_booking"
+    ]
+  }
+}

@@ -36,6 +36,8 @@ const ALLOWED_ORIGINS = [
   "https://fixright-plumber.vercel.app",
   "https://fixright-hvac.vercel.app",
   "https://fixright-electrician.vercel.app",
+  "https://fixright-plumber2.vercel.app",
+  "https://fixright-hvac2.vercel.app",
 ];
 
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\]):\d+$/;

@@ -81,6 +81,7 @@ class App {
     await App.applyCustomContractors(engine);
     App.wrapRemote(engine);
     App.wrapTurns(engine);
+    App.watchRouter();
     for (const chip of document.querySelectorAll(".chip")) {
       chip.addEventListener("click", () => App.send(chip.dataset.text));
     }
@@ -180,7 +181,21 @@ class App {
         App.board.reset();
         App.board.consentNotes = [];
       }
-      return original(`${userText}${App.contextLine(engine)}`, options);
+      const turn = original(`${userText}${App.contextLine(engine)}`, options);
+      turn.then(
+        (result) => {
+          if (!/^BOOK /.test(userText)) {
+            App.board.finish(result?.text || "");
+          }
+        },
+        (error) => {
+          if (!/^BOOK /.test(userText)) {
+            App.board.finish("", error.message);
+          }
+          App.maybeRouterBanner(error.message);
+        },
+      );
+      return turn;
     };
   }
 
@@ -203,6 +218,43 @@ class App {
       parts.push(`added contractors: ${added.map(([slot, e]) => `${slot} (trade: ${e.trade})`).join(", ")}`);
     }
     return parts.length ? `\n[Page context: ${parts.join("; ")}.]` : "";
+  }
+
+  /**
+   * Watch the chat for the free router's "allowance used up" messages, and show a button to
+   * add the visitor's own key. The router sends these as plain text; the page never reads
+   * or sends a key itself.
+   */
+  static watchRouter() {
+    const messages = document.querySelector("#ns-msgs");
+    if (!messages) {
+      return;
+    }
+    new MutationObserver(() => App.maybeRouterBanner(messages.innerText.slice(-1500))).observe(messages, {childList: true, subtree: true, characterData: true});
+    document.querySelector("#router-key-button").addEventListener("click", App.openKeySettings);
+  }
+
+  /**
+   * Show the add-your-own-key banner when a message says the free router is out.
+   *
+   * :param text: A chat message or error text.
+   */
+  static maybeRouterBanner(text) {
+    if (/free allowance|free router|allowance .* used up|too many requests|reached its limit|HTTP 429/i.test(String(text))) {
+      document.querySelector("#router-banner").hidden = false;
+    }
+  }
+
+  /**
+   * Open the key settings under the chat and focus the key field.
+   */
+  static openKeySettings() {
+    const slot = document.querySelector('[data-ns-slot="settings"]');
+    for (const details of slot.querySelectorAll("details")) {
+      details.open = true;
+    }
+    slot.scrollIntoView({behavior: "smooth", block: "center"});
+    document.querySelector("#ns-key")?.focus({preventScroll: true});
   }
 
   /**

@@ -1,0 +1,87 @@
+{
+  "services": [
+    {
+      "id": "cooling-repair",
+      "name": "Cooling repair",
+      "description": "Fix an air conditioner that is not cooling or is blowing warm air.",
+      "keywords": [
+        "air conditioner",
+        "air conditioning",
+        " ac ",
+        "ac is",
+        "ac not",
+        "blowing warm",
+        "warm air",
+        "not cooling",
+        "compressor",
+        "no cold air",
+        "a/c"
+      ],
+      "priceMin": 125,
+      "priceMax": 520
+    },
+    {
+      "id": "heating-repair",
+      "name": "Heating repair",
+      "description": "Fix a furnace or heat pump that gives no heat.",
+      "keywords": [
+        "furnace",
+        "no heat",
+        "heater",
+        "heating",
+        "pilot light",
+        "not heating",
+        "heat pump",
+        "defrost"
+      ],
+      "priceMin": 120,
+      "priceMax": 480
+    },
+    {
+      "id": "maintenance-plan",
+      "name": "System check and clean",
+      "description": "A full check and clean of your heating and cooling system.",
+      "keywords": [
+        "tune-up",
+        "tune up",
+        "maintenance",
+        "annual service",
+        "filter",
+        "seasonal",
+        "check my system"
+      ],
+      "priceMin": 99,
+      "priceMax": 179
+    },
+    {
+      "id": "smart-thermostat",
+      "name": "Smart thermostat install",
+      "description": "Fit or replace a thermostat, including smart models.",
+      "keywords": [
+        "thermostat",
+        "temperature setting",
+        "smart thermostat"
+      ],
+      "priceMin": 89,
+      "priceMax": 240
+    },
+    {
+      "id": "duct-work",
+      "name": "Duct and airflow work",
+      "description": "Fix weak airflow, noisy vents or leaking ducts.",
+      "keywords": [
+        "airflow",
+        "weak air",
+        "vent",
+        "duct",
+        "noisy",
+        "rattling",
+        "uneven",
+        "hot room",
+        "cold room"
+      ],
+      "priceMin": 140,
+      "priceMax": 380
+    }
+  ]
+}

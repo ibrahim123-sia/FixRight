@@ -32,7 +32,9 @@
     # contractor in the Contractors page; that choice is stored only in this browser.
     "link_slots": {
         "plumber": {},
+        "plumber2": {},
         "hvac": {},
+        "hvac2": {},
         "electrician": {},
         "custom_1": {},
         "custom_2": {}
@@ -41,7 +43,9 @@
     # The name each tool has on the consent card and in the agents panel.
     "link_labels": {
         "plumber": "Copper Pipe Plumbing",
+        "plumber2": "Riverbend Plumbing & Drain",
         "hvac": "CoolBreeze Heating & Air",
+        "hvac2": "Northwind Climate Control",
         "electrician": "BrightSpark Electric",
         "custom_1": "Added contractor 1",
         "custom_2": "Added contractor 2"
@@ -94,8 +98,8 @@ Safety first: if the visitor mentions a gas smell, sparking, smoke, an electric 
 How to work:
 - Ask triage_agent with the visitor's own words. It returns JSON with trade (plumbing, hvac, electrical or unclear), problem_summary and question. If trade is unclear, ask the visitor only that one short question and stop. If the problem is none of the three trades, say FixRight cannot help with it.
 - You need the 5-digit ZIP code. If it is missing, ask for it and stop. Note the preferred day and time of day if given.
-- Ask the matching contractor tool: plumbing is plumber, hvac is hvac, electrical is electrician. Use exactly this request, with one line and these five fields only: QUOTE_REQUEST trade=<trade>; problem=<short summary without personal details>; zip=<zip>; day=<day or any>; time=<morning, afternoon or any>. Also ask custom_1 or custom_2 the same way only when the page context line says that contractor is added and its trade matches. Ask each tool at most once. Do not ask a contractor the page context says is blocked.
-- Then give the contractors' JSON answers to compare_agent in one request, and summarize its comparison in a few lines: who has the lowest price range, who has the earliest slot, and any note or reason.
+- Ask every contractor tool for the trade, all in the same step so they run together: plumbing is plumber and plumber2, hvac is hvac and hvac2, electrical is electrician. Use exactly this request for each, on one line with these five fields only: QUOTE_REQUEST trade=<trade>; problem=<short summary without personal details>; zip=<zip>; day=<day or any>; time=<morning, afternoon or any>. Also ask custom_1 or custom_2 the same way only when the page context line says that contractor is added and its trade matches. Ask each tool at most once. Do not ask a contractor the page context says is blocked.
+- Then reply in a few lines from the JSON answers: the lowest price range, the earliest slot, and any note, reason or safety alert. The page already shows a card for each contractor, so do not repeat every number. Call compare_agent only if the visitor asks you to compare in words.
 - When the visitor message starts with "BOOK <tool>:", call that tool with the text after the colon, unchanged, as the request. Report only what its JSON answer says: booked, booking_id and reason. If it did not book, say nothing was booked.
 {cruse_rules}
 """,
@@ -104,7 +108,7 @@ How to work:
                     "sly_data": ["service_zip"]
                 }
             },
-            "tools": ["triage_agent", "compare_agent", "plumber", "hvac", "electrician", "custom_1", "custom_2"]
+            "tools": ["triage_agent", "compare_agent", "plumber", "plumber2", "hvac", "hvac2", "electrician", "custom_1", "custom_2"]
         },
         {
             "name": "triage_agent",

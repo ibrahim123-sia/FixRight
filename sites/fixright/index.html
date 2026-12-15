@@ -25,10 +25,35 @@
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
+      <div class="wrap hero-grid">
+        <div>
         <h1>Describe the repair. Separate contractor websites answer for themselves.</h1>
         <p>FixRight asks each contractor's own agent for a price range and free times, with your approval for every site. You compare and choose. Your name, phone and address are never sent to an agent.</p>
         <p class="safety"><strong>Emergency?</strong> If you smell gas, see sparks or smoke, or have flooding near electrical power, leave the area and call your local emergency number first.</p>
+        </div>
+        <figure class="diagram" aria-labelledby="diagram-cap">
+          <svg viewBox="0 0 420 330" role="img" aria-label="FixRight in the middle, connected to five separate contractor websites, each with its own agent">
+            <g stroke="#0f766e" stroke-width="2" fill="none" stroke-dasharray="5 5">
+              <path d="M210 165 L70 60"/><path d="M210 165 L350 60"/><path d="M210 165 L70 270"/><path d="M210 165 L350 270"/><path d="M210 165 L210 300"/>
+            </g>
+            <g font-family="system-ui, sans-serif" text-anchor="middle">
+              <circle cx="210" cy="165" r="46" fill="#0f766e"/>
+              <text x="210" y="161" fill="#fff" font-size="15" font-weight="800">FixRight</text>
+              <text x="210" y="179" fill="#d7f3ef" font-size="10">your browser</text>
+              <rect x="10" y="30" width="120" height="58" rx="12" fill="#fff" stroke="#8f3f16" stroke-width="3"/>
+              <text x="70" y="54" fill="#8f3f16" font-size="12" font-weight="700">Plumber A</text><text x="70" y="72" fill="#59636e" font-size="10">own site, own agent</text>
+              <rect x="290" y="30" width="120" height="58" rx="12" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+              <text x="350" y="54" fill="#1d4ed8" font-size="12" font-weight="700">Plumber B</text><text x="350" y="72" fill="#59636e" font-size="10">own site, own agent</text>
+              <rect x="10" y="240" width="120" height="58" rx="12" fill="#fff" stroke="#0b5c8a" stroke-width="3"/>
+              <text x="70" y="264" fill="#0b5c8a" font-size="12" font-weight="700">Heating and air A</text><text x="70" y="282" fill="#59636e" font-size="10">own site, own agent</text>
+              <rect x="290" y="240" width="120" height="58" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+              <text x="350" y="264" fill="#7c3aed" font-size="12" font-weight="700">Heating and air B</text><text x="350" y="282" fill="#59636e" font-size="10">own site, own agent</text>
+              <rect x="150" y="296" width="120" height="30" rx="10" fill="#fff" stroke="#4338ca" stroke-width="3"/>
+              <text x="210" y="316" fill="#4338ca" font-size="12" font-weight="700">Electrician</text>
+            </g>
+          </svg>
+          <figcaption id="diagram-cap">Each contractor publishes its own agent on its own domain. Your browser runs them, after you approve each site.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -40,6 +65,14 @@
           <button type="button" class="chip" data-text="My AC is blowing warm air, can someone come Saturday morning? I am in ZIP 75202.">AC blowing warm air</button>
           <button type="button" class="chip" data-text="My kitchen sink is blocked and will not drain. ZIP 75204, any day this week.">Blocked sink</button>
           <button type="button" class="chip" data-text="Two outlets in my kitchen are dead and a switch is loose. I am in ZIP 75206.">Dead outlets</button>
+        </div>
+        <div id="router-banner" class="banner" role="alert" hidden>
+          <p><strong>The free router is busy or its daily limit is used up.</strong> To keep going, add your own free key. It stays in this browser and is sent only to that provider.</p>
+          <div class="actions">
+            <button type="button" id="router-key-button">Add my own key</button>
+            <a class="button secondary" href="https://console.groq.com/keys" target="_blank" rel="noopener">Get a free Groq key</a>
+            <a class="button secondary" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free Gemini key</a>
+          </div>
         </div>
         <p id="assistant-status" role="status" class="hint">Connecting FixRight...</p>
         <div id="agent-app">

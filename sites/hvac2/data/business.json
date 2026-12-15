@@ -1,0 +1,21 @@
+{
+  "name": "Northwind Climate Control",
+  "trade": "heating and air conditioning",
+  "coverText": "air conditioning, furnaces, heat pumps, thermostats and ductwork",
+  "phone": "(555) 010-6240",
+  "email": "hello@northwind.example",
+  "timezone": "America/Chicago",
+  "currency": "USD",
+  "serviceZips": [
+    "75201",
+    "75202",
+    "75204",
+    "75205",
+    "75206",
+    "75219"
+  ],
+  "serviceAreaText": "ZIP codes 75201, 75202, 75204 to 75206 and 75219",
+  "hours": "Monday to Friday, 8:00 am to 6:00 pm. Saturday 9:00 am to 1:00 pm.",
+  "arrivalNote": "A time slot is a two-hour arrival window, not an exact arrival time.",
+  "emergencyNote": "For a gas smell, sparking, smoke, or flooding near electrical power, leave the area and call your local emergency number or gas utility first. Online booking is for non-emergency visits."
+}

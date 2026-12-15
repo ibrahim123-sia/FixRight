@@ -173,6 +173,7 @@ export class Policy {
       priceMax: num(data.price_max),
       currency: str(data.currency, 3) || "USD",
       slots,
+      slotsStatus: slots.length ? "ok" : (data.slots_status === "none" ? "none" : "unavailable"),
       safetyAlert: str(data.safety_alert, 400),
       notes: str(data.notes, 400),
     };

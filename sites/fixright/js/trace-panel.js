@@ -14,6 +14,8 @@ export class TracePanel {
     this.list = list;
     this.started = performance.now();
     this.seen = new Set();
+    this.modelCalls = 0;
+    this.runStart = 0;
   }
 
   /**
@@ -32,6 +34,7 @@ export class TracePanel {
     this.list.replaceChildren(el("li", {class: "empty"}, "Nothing yet. Ask FixRight a question to see each step here."));
     this.started = performance.now();
     this.seen.clear();
+    this.modelCalls = 0;
   }
 
   /**
@@ -64,7 +67,11 @@ export class TracePanel {
     }
     this.seen.add(key);
     const site = ev.origin || "";
-    if (ev.kind === "run" && ev.phase === "start") {
+    if (ev.kind === "model_call" && ev.phase === "start") {
+      this.modelCalls += 1;
+    } else if (ev.kind === "run" && ev.phase === "start") {
+      this.modelCalls = 0;
+      this.runStart = performance.now();
       this.add("agent", "Your request reached the FixRight concierge.", [["Request", String(ev.input || "").slice(0, 160)]]);
     } else if (ev.kind === "agent" && ev.phase === "start") {
       this.add("agent", `Agent ${ev.agent} started on ${site}.`);
@@ -85,7 +92,8 @@ export class TracePanel {
     } else if (ev.kind === "composition_limit" || ev.kind === "composition_skip") {
       this.add("bad", `Stopped by a limit: ${ev.reason || "composition limit"}.`);
     } else if (ev.kind === "run" && ev.phase === "end") {
-      this.add(ev.status === "error" ? "bad" : "ok", ev.status === "error" ? `The request failed: ${ev.error}` : "The request finished.");
+      const seconds = ((performance.now() - this.runStart) / 1000).toFixed(1);
+      this.add(ev.status === "error" ? "bad" : "ok", ev.status === "error" ? `The request failed: ${ev.error}` : `The request finished in ${seconds} s, with ${this.modelCalls} model calls.`);
     }
   }
 

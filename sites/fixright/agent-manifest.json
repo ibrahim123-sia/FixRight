@@ -6,7 +6,11 @@
       "front_man": "fixright_concierge",
       "hocon": "./fixright_concierge.network.json",
       "description": "Describe a home repair problem. FixRight finds the right trade, asks separate contractor sites for a price range and free times, and helps you compare and book.",
-      "tags": ["agentified-website", "home-repair", "caller"],
+      "tags": [
+        "agentified-website",
+        "home-repair",
+        "caller"
+      ],
       "sample_queries": [
         "My AC is blowing warm air, can someone come Saturday morning? I am in 75202.",
         "My kitchen sink is blocked and will not drain. ZIP 75204, any day this week.",
@@ -24,7 +28,9 @@
   },
   "allowed_peers": [
     "https://fixright-plumber.vercel.app",
+    "https://fixright-plumber2.vercel.app",
     "https://fixright-hvac.vercel.app",
+    "https://fixright-hvac2.vercel.app",
     "https://fixright-electrician.vercel.app"
   ],
   "peer_policy": {
@@ -48,7 +54,9 @@
       {
         "network": "fixright_concierge",
         "front_man": "fixright_concierge",
-        "aliases": ["fixright_concierge"],
+        "aliases": [
+          "fixright_concierge"
+        ],
         "url": "fixright_concierge"
       }
     ],

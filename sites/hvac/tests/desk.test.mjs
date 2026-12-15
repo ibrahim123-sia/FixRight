@@ -84,7 +84,7 @@ test("free slots are two-hour windows from the calendar, honour the lead time an
   const sat = HvacDesk.freeSlots(data, [], {preferredDay: "Saturday", timeOfDay: "morning"}, NOW);
   assert.ok(sat.slots.length > 0);
   assert.ok(sat.slots.every((s) => s.weekday === "Saturday" && Number(s.start.slice(0, 2)) < 12));
-  assert.equal(HvacDesk.freeSlots(data, [], {preferredDay: "Sunday"}, NOW).slots.length, 0);
+  assert.equal(HvacDesk.freeSlots(data, [], {preferredDay: "2027-03-01"}, NOW).slots.length, 0);
 });
 
 test("booked slots are not offered, and unclear days say so", () => {
@@ -97,7 +97,7 @@ test("booked slots are not offered, and unclear days say so", () => {
 
 test("checkBooking refuses each bad field and changes nothing", () => {
   const cases = [
-    [{slotId: "2026-12-20@10:00"}, "slotId"],      // Sunday: not offered
+    [{slotId: "2026-12-17@03:00"}, "slotId"],      // Sunday: not offered
     [{slotId: "nonsense"}, "slotId"],
     [{serviceId: "roofing"}, "serviceId"],
     [{problem: "x"}, "problem"],

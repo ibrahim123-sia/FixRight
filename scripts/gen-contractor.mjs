@@ -111,6 +111,107 @@ const TRADES = {
     greeting: "I can tell you whether BrightSpark Electric handles your electrical problem, give the price range, show free arrival windows, and book a visit for you.",
     sentenceName: "Electric",
   },
+  plumber2: {
+    cls: "Riverbend",
+    name: "Riverbend Plumbing & Drain",
+    net: "riverbend_plumbing",
+    front: "riverbend_desk",
+    color: "#1d4ed8",
+    soft: "#e9effd",
+    prefix: "river:",
+    idp: "RB",
+    pkg: "fixright-plumber2",
+    port: 8084,
+    testTime: "09:00",
+    trade: "plumbing",
+    coverText: "blocked drains, leaks, toilets, taps, water heaters and pipe checks",
+    phone: "(555) 010-5120",
+    zips: ["75202", "75203", "75204", "75205", "75206", "75207", "75208"],
+    areaText: "ZIP codes 75202 to 75208",
+    hours: "Monday to Sunday, 7:00 am to 6:00 pm.",
+    email: "hello@riverbend.example",
+    weekly: {
+      mon: ["07:00", "09:00", "11:00", "14:00", "16:00"], tue: ["07:00", "09:00", "11:00", "14:00", "16:00"],
+      wed: ["07:00", "09:00", "11:00", "14:00"], thu: ["07:00", "09:00", "11:00", "14:00", "16:00"],
+      fri: ["07:00", "09:00", "11:00", "14:00"], sat: ["08:00", "10:00", "12:00"], sun: ["10:00"],
+    },
+    services: [
+      {id: "drain-unblock", name: "Drain unblocking", description: "Clear a blocked sink, shower, bath or floor drain with a drain machine.", keywords: ["clog", "clogged", "blocked", "blockage", "drain", "slow drain", "backing up", "backed up"], priceMin: 99, priceMax: 240},
+      {id: "leak-fix", name: "Leak detection and fix", description: "Find and repair a leaking pipe, joint or valve.", keywords: ["leak", "leaking", "drip", "dripping", "burst pipe", "pipe burst", "wet wall", "damp"], priceMin: 135, priceMax: 410},
+      {id: "toilet-fix", name: "Toilet repair", description: "Fix a running, blocked or weak-flushing toilet.", keywords: ["toilet", "flush", "flushing", "running toilet"], priceMin: 89, priceMax: 230},
+      {id: "tap-repair", name: "Tap and shower repair", description: "Repair or replace taps, mixers and shower heads.", keywords: ["tap", "faucet", "mixer", "shower head", "showerhead", "low pressure", "water pressure"], priceMin: 80, priceMax: 210},
+      {id: "heater-service", name: "Water heater service", description: "Repair or flush a water heater, or restore hot water.", keywords: ["water heater", "hot water", "no hot water", "boiler", "tank heater"], priceMin: 140, priceMax: 560},
+      {id: "pipe-check", name: "Pipe and pressure check", description: "A check of visible pipes, valves and water pressure.", keywords: ["inspection", "inspect", "check pipes", "plumbing check", "frozen pipe", "frozen"], priceMin: 79, priceMax: 150},
+    ],
+    other: "my air conditioner blows warm air",
+    sample: {
+      problem: "My kitchen sink is clogged and slow drain", serviceId: "drain-unblock", bad: "tap leaking", problemShort: "Kitchen sink is blocked",
+      queries: [
+        "My kitchen sink is blocked and will not drain. What would it cost in ZIP 75204?",
+        "What time slots are free on Saturday morning for a leaking tap?",
+        "Do you fix water heaters, and are you open on Sunday?",
+        "Book the earliest free slot for a running toilet in 75206.",
+        "Can you fix my air conditioner?",
+      ],
+    },
+    hero: ["Blocked drain or leak? Get a price range first.", "Drains, leaks, toilets, taps and water heaters, seven days a week. See the price range, pick a free arrival window, and book online or ask our assistant."],
+    about: "Riverbend Plumbing & Drain is a small team with a drain machine and a van. We publish our price list and our free times openly, so you can compare before you call.",
+    notWe: "heating or cooling, electrical work, gas appliances, roofing, or work outside the service area",
+    describe: "Ask Riverbend Plumbing & Drain whether we handle a plumbing problem, what it costs, which arrival windows are free, and book a visit.",
+    helps: "plumbing: blocked drains, leaks, toilets, taps, water heaters and pipe checks",
+    desc: "Front desk of Riverbend Plumbing & Drain: says whether we handle a plumbing problem, gives a price range and free arrival windows, and books a visit. A request that starts with QUOTE_REQUEST gets one JSON object back.",
+    greeting: "I can tell you whether Riverbend Plumbing & Drain handles your plumbing problem, give the price range, show free arrival windows, and book a visit for you.",
+  },
+  hvac2: {
+    cls: "Northwind",
+    name: "Northwind Climate Control",
+    net: "northwind_climate",
+    front: "northwind_desk",
+    color: "#7c3aed",
+    soft: "#f1ebfd",
+    prefix: "north:",
+    idp: "NW",
+    pkg: "fixright-hvac2",
+    port: 8085,
+    testTime: "11:00",
+    trade: "heating and air conditioning",
+    coverText: "air conditioning, furnaces, heat pumps, thermostats and ductwork",
+    phone: "(555) 010-6240",
+    zips: ["75201", "75202", "75204", "75205", "75206", "75219"],
+    areaText: "ZIP codes 75201, 75202, 75204 to 75206 and 75219",
+    hours: "Monday to Friday, 8:00 am to 6:00 pm. Saturday 9:00 am to 1:00 pm.",
+    email: "hello@northwind.example",
+    weekly: {
+      mon: ["08:00", "11:00", "14:00", "16:00"], tue: ["08:00", "11:00", "14:00", "16:00"],
+      wed: ["08:00", "11:00", "14:00"], thu: ["08:00", "11:00", "14:00", "16:00"],
+      fri: ["08:00", "11:00", "14:00"], sat: ["09:00", "11:00"], sun: [],
+    },
+    services: [
+      {id: "cooling-repair", name: "Cooling repair", description: "Fix an air conditioner that is not cooling or is blowing warm air.", keywords: ["air conditioner", "air conditioning", " ac ", "ac is", "ac not", "blowing warm", "warm air", "not cooling", "compressor", "no cold air", "a/c"], priceMin: 125, priceMax: 520},
+      {id: "heating-repair", name: "Heating repair", description: "Fix a furnace or heat pump that gives no heat.", keywords: ["furnace", "no heat", "heater", "heating", "pilot light", "not heating", "heat pump", "defrost"], priceMin: 120, priceMax: 480},
+      {id: "maintenance-plan", name: "System check and clean", description: "A full check and clean of your heating and cooling system.", keywords: ["tune-up", "tune up", "maintenance", "annual service", "filter", "seasonal", "check my system"], priceMin: 99, priceMax: 179},
+      {id: "smart-thermostat", name: "Smart thermostat install", description: "Fit or replace a thermostat, including smart models.", keywords: ["thermostat", "temperature setting", "smart thermostat"], priceMin: 89, priceMax: 240},
+      {id: "duct-work", name: "Duct and airflow work", description: "Fix weak airflow, noisy vents or leaking ducts.", keywords: ["airflow", "weak air", "vent", "duct", "noisy", "rattling", "uneven", "hot room", "cold room"], priceMin: 140, priceMax: 380},
+    ],
+    other: "my sink is leaking and the toilet is blocked",
+    sample: {
+      problem: "My AC is blowing warm air and the house is hot", serviceId: "cooling-repair", bad: "leaking tap", problemShort: "AC is not cooling",
+      queries: [
+        "My AC is blowing warm air. What would it cost in ZIP 75202?",
+        "What time slots are free on Saturday morning for a thermostat check?",
+        "Do you service heat pumps, and what are your opening hours?",
+        "Book the earliest free slot for a system check in 75204.",
+        "Can you fix my leaking kitchen tap?",
+      ],
+    },
+    hero: ["Cooling and heating repairs, priced up front.", "Air conditioners, furnaces, heat pumps, thermostats and ducts. See the price range, pick a free arrival window, and book online or ask our assistant."],
+    about: "Northwind Climate Control is a small team for homes. We publish our price list and our free times openly, so you can compare before you call.",
+    notWe: "plumbing, electrical work, gas appliances other than furnaces, roofing, or work outside the service area",
+    describe: "Ask Northwind Climate Control whether we handle a heating or cooling problem, what it costs, which arrival windows are free, and book a visit.",
+    helps: "heating and cooling: air conditioners, furnaces, heat pumps, thermostats and ducts",
+    desc: "Front desk of Northwind Climate Control: says whether we handle a heating or cooling problem, gives a price range and free arrival windows, and books a visit. A request that starts with QUOTE_REQUEST gets one JSON object back.",
+    greeting: "I can tell you whether Northwind Climate Control handles your heating or cooling problem, give the price range, show free arrival windows, and book a visit for you.",
+  }
 };
 
 /**
@@ -169,8 +270,19 @@ async function generate(key) {
   const t = TRADES[key];
   const src = path.join(ROOT, "plumber");
   const dst = path.join(ROOT, key);
+  // Keep the Vercel project link, which is not part of the generated files.
+  const link = path.join(dst, ".vercel");
+  const kept = await stat(link).then(() => path.join(ROOT, `.${key}-vercel-link`), () => null);
+  if (kept) {
+    await rm(kept, {recursive: true, force: true});
+    await cp(link, kept, {recursive: true});
+  }
   await rm(dst, {recursive: true, force: true});
   await copyTree(src, dst);
+  if (kept) {
+    await cp(kept, link, {recursive: true});
+    await rm(kept, {recursive: true, force: true});
+  }
   await rm(path.join(dst, "copper_pipe_plumbing.network.json"), {force: true});
   await rm(path.join(dst, "agent-mcp.json"), {force: true});
   await rm(path.join(dst, "copper_pipe_plumbing.hocon"), {force: true});
@@ -282,6 +394,10 @@ async function generate(key) {
     ["my air conditioner blows warm air", t.other],
     ["/plumbing/", `/${t.trade.split(" ")[0]}/`],
     ["gas smell and a leaking pipe", "gas smell and a hissing sound"],
+    ["2026-12-17@10:00", `2026-12-17@${t.testTime || "10:00"}`],
+    ["2026-12-20@10:00", "2026-12-17@03:00"],
+    ["arrival window 10:00 to 12:00", `arrival window ${t.testTime || "10:00"} to ${String(Number((t.testTime || "10:00").slice(0, 2)) + 2).padStart(2, "0")}:00`],
+    ["{preferredDay: \"Sunday\"}", "{preferredDay: \"2027-03-01\"}"],
     ['"toilet-repair"', `"${t.services[1].id}"`],
   ]);
   await writeFile(path.join(dst, "tests/desk.test.mjs"), tests);
@@ -290,7 +406,7 @@ async function generate(key) {
 
 const key = process.argv[2];
 if (!TRADES[key]) {
-  console.error("Usage: gen-contractor.mjs hvac|electrician");
+  console.error("Usage: gen-contractor.mjs <site key>");
   process.exit(1);
 }
 await generate(key);

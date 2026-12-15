@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings received - Riverbend Plumbing &amp; Drain</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .booking-row { display: grid; gap: 4px; }
+    .booking-row h3 { margin: 0; font-size: 1.05rem; }
+    .booking-row p { margin: 0; color: var(--muted); }
+    #list { display: grid; gap: 12px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Riverbend Plumbing &amp; Drain</a>
+      <nav aria-label="Main"><a href="./">Back to the site</a></nav>
+    </div>
+  </header>
+  <main class="wrap" style="padding-top:32px;padding-bottom:48px">
+    <h1>Bookings received</h1>
+    <p class="lead">Bookings made on this site, including those made by other sites' assistants. Phone numbers and street addresses are masked.</p>
+    <form id="pin-form" class="booking" novalidate>
+      <div class="field">
+        <label for="pin">Demo PIN</label>
+        <input id="pin" name="pin" type="password" autocomplete="off" inputmode="numeric" maxlength="32" required>
+      </div>
+      <div class="actions"><button type="submit">Show bookings</button></div>
+    </form>
+    <p id="msg" class="status" role="status" hidden></p>
+    <div id="list" aria-live="polite"></div>
+  </main>
+  <script type="module">
+    const form = document.querySelector("#pin-form");
+    const msg = document.querySelector("#msg");
+    const list = document.querySelector("#list");
+
+    function say(text, kind) {
+      msg.textContent = text;
+      msg.className = `status ${kind || ""}`.trim();
+      msg.hidden = !text;
+    }
+
+    function row(booking) {
+      const item = document.createElement("article");
+      item.className = "card booking-row";
+      const title = document.createElement("h3");
+      title.textContent = `${booking.id}: ${booking.service}`;
+      item.append(title);
+      for (const line of [
+        `When: ${booking.slot}`,
+        `Name: ${booking.name}`,
+        `Phone: ${booking.phone}`,
+        `Where: ${booking.address}`,
+        `Problem: ${booking.problem}`,
+        `Received: ${new Date(booking.createdAt).toLocaleString()}`,
+      ]) {
+        const p = document.createElement("p");
+        p.textContent = line;
+        item.append(p);
+      }
+      return item;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      say("Loading...", "");
+      list.replaceChildren();
+      try {
+        const response = await fetch(new URL("api/bookings", location.href), {
+          headers: {"x-demo-pin": form.elements.pin.value},
+          cache: "no-store",
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          say(body.reason || `The list could not load (HTTP ${response.status}).`, "bad");
+          return;
+        }
+        if (body.bookings.length === 0) {
+          say("No bookings yet.", "");
+          return;
+        }
+        say(`${body.bookings.length} booking${body.bookings.length === 1 ? "" : "s"}.`, "ok");
+        list.replaceChildren(...body.bookings.map(row));
+      } catch (error) {
+        say(`The list could not load: ${error.message}`, "bad");
+      }
+    });
+  </script>
+</body>
+</html>

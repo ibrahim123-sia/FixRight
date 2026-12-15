@@ -1,0 +1,82 @@
+{
+  "brand": "Riverbend Plumbing & Drain Assistant",
+  "networks": [
+    {
+      "name": "riverbend_plumbing",
+      "front_man": "riverbend_desk",
+      "hocon": "./riverbend_plumbing.network.json",
+      "description": "Ask Riverbend Plumbing & Drain whether we handle a plumbing problem, what it costs, which arrival windows are free, and book a visit.",
+      "tags": [
+        "agentified-website",
+        "plumbing"
+      ],
+      "sample_queries": [
+        "My kitchen sink is blocked and will not drain. What would it cost in ZIP 75204?",
+        "What time slots are free on Saturday morning for a leaking tap?",
+        "Do you fix water heaters, and are you open on Sunday?",
+        "Book the earliest free slot for a running toilet in 75206.",
+        "Can you fix my air conditioner?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://fixright-rho.vercel.app/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "riverbend_plumbing",
+    "front_man": "riverbend_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "riverbend_plumbing",
+        "front_man": "riverbend_desk",
+        "aliases": [
+          "riverbend_plumbing",
+          "riverbend_desk"
+        ],
+        "url": "riverbend_plumbing"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_services",
+      "get_price_range",
+      "get_free_slots",
+      "create_booking",
+      "request_booking"
+    ]
+  }
+}

@@ -143,7 +143,7 @@ test("the published FixRight network is valid, has no link slot left unbound by 
   const network = new AgentNetwork({...config, links}, "fixright_concierge");
   const validation = validateNetwork(network);
   assert.deepEqual(validation.errors, []);
-  assert.deepEqual(Object.keys(links).sort(), ["electrician", "hvac", "plumber"]);
+  assert.deepEqual(Object.keys(links).sort(), ["electrician", "hvac", "hvac2", "plumber", "plumber2"]);
   for (const url of Object.values(links)) {
     assert.match(url, /^https:\/\//);
     assert.match(RemoteRegistry.peerOf(url, "https://x.example").name, /^[a-z_]+$/);

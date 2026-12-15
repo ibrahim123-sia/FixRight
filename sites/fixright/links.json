@@ -3,7 +3,9 @@
   "networks": {
     "fixright_concierge": {
       "plumber": "https://fixright-plumber.vercel.app/copper_pipe_plumbing",
+      "plumber2": "https://fixright-plumber2.vercel.app/riverbend_plumbing",
       "hvac": "https://fixright-hvac.vercel.app/coolbreeze_hvac",
+      "hvac2": "https://fixright-hvac2.vercel.app/northwind_climate",
       "electrician": "https://fixright-electrician.vercel.app/brightspark_electric"
     }
   }
