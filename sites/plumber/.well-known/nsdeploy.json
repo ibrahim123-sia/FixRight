@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "copper_pipe_plumbing",
+      "front_man": "plumber_desk",
+      "aliases": [
+        "copper_pipe_plumbing",
+        "plumber_desk"
+      ],
+      "url": "copper_pipe_plumbing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

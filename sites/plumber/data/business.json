@@ -1,0 +1,13 @@
+{
+  "name": "Copper Pipe Plumbing",
+  "trade": "plumbing",
+  "phone": "(555) 010-2140",
+  "email": "hello@copperpipe.example",
+  "timezone": "America/Chicago",
+  "currency": "USD",
+  "serviceZips": ["75201", "75202", "75203", "75204", "75205", "75206"],
+  "serviceAreaText": "ZIP codes 75201 to 75206",
+  "hours": "Monday to Saturday, 8:00 am to 5:00 pm. Closed Sunday.",
+  "arrivalNote": "A time slot is a two-hour arrival window, not an exact arrival time.",
+  "emergencyNote": "For a gas smell, sparking, or flooding near electrical power, leave the area and call your local emergency number or gas utility first. Online booking is for non-emergency visits."
+}

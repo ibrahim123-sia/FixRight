@@ -1,0 +1,52 @@
+{
+  "services": [
+    {
+      "id": "leak-repair",
+      "name": "Leak repair",
+      "description": "Find and fix a leaking pipe, fitting, or valve.",
+      "keywords": ["leak", "leaking", "drip", "dripping", "burst pipe", "pipe burst", "water under", "wet wall", "damp"],
+      "priceMin": 120,
+      "priceMax": 380
+    },
+    {
+      "id": "drain-clearing",
+      "name": "Drain clearing",
+      "description": "Clear a blocked sink, shower, bath, or floor drain.",
+      "keywords": ["clog", "clogged", "blocked", "blockage", "drain", "slow drain", "backing up", "backed up", "sewer smell"],
+      "priceMin": 110,
+      "priceMax": 290
+    },
+    {
+      "id": "toilet-repair",
+      "name": "Toilet repair",
+      "description": "Fix a running, leaking, or weak-flushing toilet.",
+      "keywords": ["toilet", "flush", "flushing", "running toilet", "cistern", "wc"],
+      "priceMin": 95,
+      "priceMax": 260
+    },
+    {
+      "id": "tap-fixture",
+      "name": "Tap and fixture repair",
+      "description": "Repair or replace a tap, mixer, shower head, or sink fixture.",
+      "keywords": ["tap", "faucet", "mixer", "shower head", "showerhead", "fixture", "sink tap", "low pressure", "water pressure"],
+      "priceMin": 90,
+      "priceMax": 240
+    },
+    {
+      "id": "water-heater",
+      "name": "Water heater repair",
+      "description": "Diagnose and repair a water heater with no hot water or odd noises.",
+      "keywords": ["water heater", "hot water", "no hot water", "boiler", "geyser", "tank heater", "heater leaking"],
+      "priceMin": 150,
+      "priceMax": 520
+    },
+    {
+      "id": "pipe-inspection",
+      "name": "Pipe inspection",
+      "description": "A check of visible pipes, shut-off valves, and water pressure.",
+      "keywords": ["inspection", "inspect", "check pipes", "check my plumbing", "plumbing check", "frozen pipe", "frozen"],
+      "priceMin": 85,
+      "priceMax": 160
+    }
+  ]
+}
