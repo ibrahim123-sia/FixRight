@@ -71,6 +71,18 @@ class App {
       send: App.send,
       toolFor: App.toolFor,
     });
+    App.consent.tradeOf = (name) => {
+      if (/^plumber/.test(name)) {
+        return "plumbing";
+      }
+      if (/^hvac/.test(name)) {
+        return "hvac";
+      }
+      if (/^electrician/.test(name)) {
+        return "electrical";
+      }
+      return Prefs.load().custom[name]?.trade || "";
+    };
     App.consent.labelOf = (name) => engine.top.network.linkLabels[name] || name;
     App.consent.onMissing = (host, label, reason) => App.board.missing(host, label, reason);
     App.panel.attach(trace);

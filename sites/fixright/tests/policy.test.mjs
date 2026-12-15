@@ -251,3 +251,16 @@ test("the router rejects oversize and malformed requests before any provider cal
   assert.equal(none.status, 400);
   assert.equal(big.calls.length + none.calls.length, 0);
 });
+
+test("tool calls from earlier steps are made acceptable to whichever provider answers next", async () => {
+  const history = [
+    {role: "user", content: "hi"},
+    {role: "assistant", content: null, tool_calls: [{id: "c1", type: "function", function: {name: "x", arguments: "{}"}, extra_content: {google: {thought_signature: "other-model"}}}]},
+    {role: "tool", tool_call_id: "c1", content: "{}"},
+  ];
+  const gemini = await route({body: {messages: history}, upstream: OK});
+  assert.equal(gemini.calls[0].body.messages[1].tool_calls[0].extra_content.google.thought_signature, "skip_thought_signature_validator");
+  // Third provider in the chain is Groq: no extra_content there.
+  const groq = await route({body: {messages: history}, upstream: (n) => n < 3 ? new Response("x", {status: 429}) : OK()});
+  assert.equal(groq.calls[2].body.messages[1].tool_calls[0].extra_content, undefined);
+});

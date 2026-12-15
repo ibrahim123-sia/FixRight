@@ -20,6 +20,11 @@ const PROVIDERS = [
   {name: "groq-20b", url: GROQ, key: () => process.env.GROQ_API_KEY, model: () => "openai/gpt-oss-20b", extra: {reasoning_effort: "low"}},
 ];
 
+// A provider that just failed is skipped for a short time, so one slow or overloaded provider
+// does not delay every step of a flow. If every provider is marked, all are tried again.
+const COOLDOWN_MS = 45000;
+const sick = new Map();
+
 const LIMITS = {
   perMinute: 30,
   perDay: 400,
@@ -166,6 +171,34 @@ async function overLimit(req) {
 }
 
 /**
+ * Make the earlier tool calls in a conversation acceptable to the provider. One chat can
+ * be answered by different providers from one step to the next (when one is rate limited),
+ * and Gemini refuses tool calls that carry no signature or another model's signature. Its
+ * documented marker skips that check. Groq has no such field, so it is removed.
+ *
+ * :param messages: The conversation.
+ * :param kind: "gemini" or "groq".
+ * :return: A copy of the conversation.
+ */
+function adaptMessages(messages, kind) {
+  return messages.map((message) => {
+    if (!message || !Array.isArray(message.tool_calls)) {
+      return message;
+    }
+    const calls = message.tool_calls.map((call) => {
+      const copy = {...call};
+      if (kind === "gemini") {
+        copy.extra_content = {google: {thought_signature: "skip_thought_signature_validator"}};
+      } else {
+        delete copy.extra_content;
+      }
+      return copy;
+    });
+    return {...message, tool_calls: calls};
+  });
+}
+
+/**
  * Build the body sent to the provider: only allowed fields, a fixed model and a capped
  * output length.
  *
@@ -173,13 +206,14 @@ async function overLimit(req) {
  * :param model: The provider's model name.
  * :return: The provider body.
  */
-function providerBody(body, model) {
+function providerBody(body, model, kind) {
   const out = {model};
   for (const key of ALLOWED_FIELDS) {
     if (body[key] !== undefined) {
       out[key] = body[key];
     }
   }
+  out.messages = adaptMessages(out.messages, kind);
   const asked = Number(out.max_tokens);
   out.max_tokens = Number.isFinite(asked) && asked > 0 ? Math.min(asked, LIMITS.maxOutputTokens) : LIMITS.maxOutputTokens;
   return out;
@@ -199,20 +233,27 @@ async function tryProvider(provider, body, res) {
     return false;
   }
   let upstream;
+  // Wait at most 12 seconds for the provider to start answering, then move on.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
   try {
     upstream = await fetch(provider.url, {
       method: "POST",
       headers: {"content-type": "application/json", authorization: `Bearer ${key}`},
-      body: JSON.stringify({...providerBody(body, provider.model()), ...provider.extra}),
-      signal: AbortSignal.timeout(40000),
+      body: JSON.stringify({...providerBody(body, provider.model(), provider.name.startsWith("gemini") ? "gemini" : "groq"), ...provider.extra}),
+      signal: controller.signal,
     });
   } catch (error) {
     console.error(`${provider.name} unreachable`, error.name);
+    sick.set(provider.name, Date.now() + COOLDOWN_MS);
     return false;
+  } finally {
+    clearTimeout(timer);
   }
   // Rate limits and server errors go to the next provider. A bad request is the caller's.
   if (upstream.status === 429 || upstream.status >= 500 || [401, 403, 404].includes(upstream.status)) {
     console.error(`${provider.name} answered ${upstream.status}`);
+    sick.set(provider.name, Date.now() + COOLDOWN_MS);
     return false;
   }
   res.statusCode = upstream.status;
@@ -276,7 +317,10 @@ export default async function handler(req, res) {
     if (refusal) {
       return plain(res, 429, refusal);
     }
-    for (const provider of PROVIDERS) {
+    const now = Date.now();
+    const healthy = PROVIDERS.filter((p) => (sick.get(p.name) || 0) < now);
+    const order = healthy.length ? healthy : PROVIDERS;
+    for (const provider of order) {
       if (await tryProvider(provider, body, res)) {
         return;
       }

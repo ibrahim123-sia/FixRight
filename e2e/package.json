@@ -11,6 +11,7 @@
     "install:browsers": "playwright install chromium firefox"
   },
   "devDependencies": {
-    "@playwright/test": "1.49.1"
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.66.0"
   }
 }

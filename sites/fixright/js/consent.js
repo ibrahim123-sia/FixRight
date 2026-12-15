@@ -23,6 +23,8 @@ export class Consent {
     this.session = new Set();
     // Maps the runtime's tool name (such as "hvac") to the published label.
     this.labelOf = (name) => name;
+    // Maps a tool name to the trade that contractor does, or "" when unknown.
+    this.tradeOf = () => "";
   }
 
   /**
@@ -53,6 +55,12 @@ export class Consent {
     if (Prefs.isBlocked(host)) {
       this.block(`Blocked: ${host} is on your blocked list (Contractors page), so ${label} was not contacted.`);
       this.onMissing?.(host, label, "Blocked by you on the Contractors page. It was not contacted.");
+      return "decline";
+    }
+    const expected = this.tradeOf(info.peerLabel);
+    if (check.kind === "quote" && expected && check.fields.trade !== expected) {
+      this.block(`Blocked: the request asked ${label} about ${check.fields.trade}, but it does ${expected}. Nothing was sent.`);
+      this.onMissing?.(host, label, `Not asked: this contractor does ${expected}, not ${check.fields.trade}.`);
       return "decline";
     }
     if (check.kind === "booking") {
