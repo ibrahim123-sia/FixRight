@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "northwind_climate",
+      "front_man": "northwind_desk",
+      "aliases": [
+        "northwind_climate",
+        "northwind_desk"
+      ],
+      "url": "northwind_climate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "northwind_climate"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

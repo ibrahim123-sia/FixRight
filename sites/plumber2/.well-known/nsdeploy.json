@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "riverbend_plumbing",
+      "front_man": "riverbend_desk",
+      "aliases": [
+        "riverbend_plumbing",
+        "riverbend_desk"
+      ],
+      "url": "riverbend_plumbing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
