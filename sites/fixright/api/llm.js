@@ -15,6 +15,7 @@ const GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/com
 const GROQ = "https://api.groq.com/openai/v1/chat/completions";
 const PROVIDERS = [
   {name: "gemini-lite", url: GEMINI, key: () => process.env.GEMINI_API_KEY, model: () => "gemini-3.1-flash-lite", extra: {}},
+  {name: "gemini-3-flash", url: GEMINI, key: () => process.env.GEMINI_API_KEY, model: () => "gemini-3-flash-preview", extra: {}},
   {name: "gemini", url: GEMINI, key: () => process.env.GEMINI_API_KEY, model: () => process.env.GEMINI_MODEL || "gemini-flash-latest", extra: {}},
   {name: "groq", url: GROQ, key: () => process.env.GROQ_API_KEY, model: () => process.env.GROQ_MODEL || MODEL, extra: {reasoning_effort: "low"}},
   {name: "groq-20b", url: GROQ, key: () => process.env.GROQ_API_KEY, model: () => "openai/gpt-oss-20b", extra: {reasoning_effort: "low"}},
@@ -233,22 +234,35 @@ async function tryProvider(provider, body, res) {
     return false;
   }
   let upstream;
-  // Wait at most 12 seconds for the provider to start answering, then move on.
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    upstream = await fetch(provider.url, {
-      method: "POST",
-      headers: {"content-type": "application/json", authorization: `Bearer ${key}`},
-      body: JSON.stringify({...providerBody(body, provider.model(), provider.name.startsWith("gemini") ? "gemini" : "groq"), ...provider.extra}),
-      signal: controller.signal,
-    });
-  } catch (error) {
-    console.error(`${provider.name} unreachable`, error.name);
+  const payload = JSON.stringify({...providerBody(body, provider.model(), provider.name.startsWith("gemini") ? "gemini" : "groq"), ...provider.extra});
+  // Wait at most 12 seconds for the provider to start answering. An overload (503) or a slow
+  // start is tried once more after a short pause, because it is usually brief.
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      upstream = await fetch(provider.url, {
+        method: "POST",
+        headers: {"content-type": "application/json", authorization: `Bearer ${key}`},
+        body: payload,
+        signal: controller.signal,
+      });
+    } catch (error) {
+      console.error(`${provider.name} unreachable (try ${attempt})`, error.name);
+      upstream = null;
+    } finally {
+      clearTimeout(timer);
+    }
+    if (upstream && upstream.status !== 503) {
+      break;
+    }
+    if (attempt === 1) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+  }
+  if (!upstream) {
     sick.set(provider.name, Date.now() + COOLDOWN_MS);
     return false;
-  } finally {
-    clearTimeout(timer);
   }
   // Rate limits and server errors go to the next provider. A bad request is the caller's.
   if (upstream.status === 429 || upstream.status >= 500 || [401, 403, 404].includes(upstream.status)) {

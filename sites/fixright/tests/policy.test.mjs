@@ -261,6 +261,6 @@ test("tool calls from earlier steps are made acceptable to whichever provider an
   const gemini = await route({body: {messages: history}, upstream: OK});
   assert.equal(gemini.calls[0].body.messages[1].tool_calls[0].extra_content.google.thought_signature, "skip_thought_signature_validator");
   // Third provider in the chain is Groq: no extra_content there.
-  const groq = await route({body: {messages: history}, upstream: (n) => n < 3 ? new Response("x", {status: 429}) : OK()});
-  assert.equal(groq.calls[2].body.messages[1].tool_calls[0].extra_content, undefined);
+  const groq = await route({body: {messages: history}, upstream: (n) => n < 4 ? new Response("x", {status: 429}) : OK()});
+  assert.equal(groq.calls[3].body.messages[1].tool_calls[0].extra_content, undefined);
 });
