@@ -1,6 +1,8 @@
 # Spec conformance checklist
 
 Spec: [Minimum Viable Specification for a Worldwide Agentic Web, MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md).
+The profile is still 0.3 after the Stage 1 check script was added (18 December 2026), and no MUST
+changed. Results of the official script: [conformance-results.md](conformance-results.md).
 Every MUST in sections 2 to 6 is listed with where FixRight meets it and how to see it.
 "Demo" means the card on the live [Conformance demo](https://fixright-rho.vercel.app/conformance.html).
 Paths are inside `sites/`. "Contractor" means any of the five contractor sites; they share

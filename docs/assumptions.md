@@ -51,4 +51,44 @@ what was assumed.
     cache headers, but FixRight never prefetches a contractor's files before consent, because
     the spec requires consent before a manifest fetch.
 14. **Stale test artefacts.** Three early Vercel projects (`plumber`, `hvac`, `electrician`)
-    are unused leftovers and can be deleted.
+    are unused leftovers and can be deleted by the owner.
+
+## Staying live from 11 to 18 January 2027
+
+Checked on 18 December 2026. Items marked "verify" depend on a provider's current rules, which
+I could not confirm from here. Check them in the provider's dashboard before 11 January.
+
+15. **Vercel Git integration can empty a site.** On 15 December each project's GitHub link built
+    the repository root, found no site files, and replaced the production deployment with an
+    empty one. All five contractor sites then returned 404 until they were redeployed from their
+    own folders with `vercel --prod` on 18 December. **Do not leave the Git link on.** In each
+    project, Settings, Git, Disconnect (Vercel asks the owner to approve it), or set Root
+    Directory to `sites/<name>`. Until then, every push to `main` can break the live sites
+    again. After any push, run the checks in "Before and during judging" below.
+16. **Vercel free (Hobby) plan.** The sites are small static files plus a few functions. They
+    sit far under the plan's published limits, but verify the monthly bandwidth and function
+    invocation limits and that the plan allows a contest demo. Production aliases
+    (`fixright-*.vercel.app`) are public; only the long per-deployment URLs are behind Vercel
+    Authentication, and nothing links to them.
+17. **Upstash free database (verify).** Free Redis databases may be archived or paused after a
+    period with no activity, and have monthly command and storage caps. The database is not
+    connected yet (accepting the Upstash marketplace terms is the owner's step). When it is, make
+    sure it has activity at least every few days before 11 January, for example by opening a
+    contractor's `/api/taken` and the bookings page, and check the console for any
+    inactivity notice. A free scheduled request from outside (for example a GitHub Actions
+    schedule calling `https://fixright-plumber.vercel.app/api/taken` once a day) would also
+    do it. It is only a suggestion; nothing was added.
+18. **Router daily limits during judging.** The default router uses one free Groq key (about
+    100 requests a day, 8,000 tokens a minute) and one free Gemini key. One quote flow uses
+    about 9 model calls, so a few judges can use up a day. Our own caps are 30 per minute and
+    400 per day per visitor, and 4,000 per day overall. When a provider is limited, FixRight
+    shows a friendly message and a button to add the visitor's own free Groq or Gemini key.
+    The official check also spends one real request per run.
+19. **Booking data.** The conformance check calls the booking action with made-up values, but
+    the site's own check refuses them, so it creates no bookings.
+
+### Before and during judging
+
+For all six sites, `/`, `/agent-manifest.json` and `/links.json` (FixRight) must return 200 with
+`Access-Control-Allow-Origin: *` on the agent files, and
+`node conformance/check_site.mjs https://fixright-rho.vercel.app/` must pass.

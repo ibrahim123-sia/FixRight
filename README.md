@@ -63,6 +63,9 @@ is met in [docs/conformance.md](docs/conformance.md). In short:
 - Finite limits, and visible errors for an invalid network, a cycle, an over-budget request
   and a denied origin ([live demo](https://fixright-rho.vercel.app/conformance.html)).
 
+All six live sites pass the official Stage 1 script (`node conformance/check_site.mjs <url>`).
+Results: [docs/conformance-results.md](docs/conformance-results.md).
+
 Decisions where the spec was silent: [docs/assumptions.md](docs/assumptions.md).
 
 ## Run it locally

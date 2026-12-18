@@ -1,5 +1,21 @@
 # FixRight: Devpost description
 
+## Try it
+
+Submission URL (FixRight, serves `agent-manifest.json`): https://fixright-rho.vercel.app/
+
+The five fictional contractor sites, each on its own origin with its own agent:
+
+- Copper Pipe Plumbing: https://fixright-plumber.vercel.app/
+- Riverbend Plumbing and Drain: https://fixright-plumber2.vercel.app/
+- CoolBreeze Heating and Air: https://fixright-hvac.vercel.app/
+- Northwind Climate Control: https://fixright-hvac2.vercel.app/
+- BrightSpark Electric: https://fixright-electrician.vercel.app/
+
+All six pass the official Stage 1 conformance script
+(`node conformance/check_site.mjs <url>`), with some warnings that are explained in
+`docs/conformance-results.md`. Source (MIT): https://github.com/ibrahim123-sia/FixRight
+
 ## Inspiration
 
 When something breaks at home, you search, call three businesses and wait. Small contractors
